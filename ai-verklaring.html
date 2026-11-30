@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-verklaring Crossmedia Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: zelfde tegelraster als de enquêtesite. Per jaar een kleurband met daaronder de vakken als witte kaarten, elk met een AI-label. Bewust één donkere look. */
+:root {
+  color-scheme: dark;
+  --black: #000000;
+  --coal: #1b1b1b;
+  --white: #ffffff;
+  --grey: #dddddd;
+  --green: #33fc09;
+  --orange: #ff5d01;
+  --blue: #007aff;
+  --pink: #fe6efd;
+  --ink: var(--white);
+  --muted: #b3b3b3;
+  --gap: 6px;
+  --font-display: "Archivo", "Arial Black", Impact, sans-serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html { background: var(--black); }
+body {
+  margin: 0;
+  background: var(--black); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.heavy { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; hyphens: manual; overflow-wrap: break-word; }
+/* Grote koppen mogen afbreken, kleine niet */
+.hero h1, .band h2 { hyphens: auto; }
+@media (max-width: 480px) { .courses .course h4 { font-size: 16px; } }
+.meta { font-size: 10px; font-weight: 500; line-height: 1.2; text-transform: uppercase; letter-spacing: .04em; }
+
+.tile { position: relative; padding: 18px 20px; min-width: 0; background: var(--bg, var(--white)); color: #000; }
+.t-white { --bg: var(--white); } .t-green { --bg: var(--green); } .t-orange { --bg: var(--orange); }
+.t-blue { --bg: var(--blue); } .t-pink { --bg: var(--pink); }
+.corner { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 12px; }
+.corner span:nth-child(2) { text-align: right; }
+
+/* Zwevende navigatie */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--black); }
+.topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--black); padding-block: 6px; }
+.topnav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.topnav ol::-webkit-scrollbar { display: none; }
+.topnav li { flex: 1 0 auto; }
+.topnav a { display: block; text-align: center; white-space: nowrap; color: var(--white); text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; line-height: 1.2; padding: 8px 10px 7px; background: var(--coal); }
+.topnav a:hover { color: var(--orange); }
+.topnav a.back { background: var(--white); color: #000; }
+.topnav a.back:hover { background: var(--orange); color: #000; }
+section { scroll-margin-top: 54px; }
+
+.slug { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-block: 16px 10px; color: var(--muted); }
+
+/* Kop */
+.hero { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+.hero .title { grid-column: span 4; grid-row: span 2; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 48px; }
+.hero h1 { font-size: clamp(42px, 7.6vw, 100px); }
+.hero .lead { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 44px; font-size: 19px; font-weight: 500; line-height: 1.35; }
+.hero .caveat { grid-column: span 2; padding-top: 44px; display: flex; align-items: flex-end; }
+.hero .caveat p { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(22px, 2.4vw, 30px); line-height: .95; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr 1fr; }
+  .hero .title { grid-column: span 2; grid-row: auto; min-height: 260px; }
+  .hero .lead, .hero .caveat { grid-column: span 2; }
+}
+
+/* Banden per deel */
+section { margin-top: 72px; }
+.band { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px 24px; align-items: end; padding: 44px 20px 20px; min-height: 160px; }
+.band h2 { font-size: clamp(32px, 5.2vw, 66px); }
+.band .gist { font-size: 16px; font-weight: 500; line-height: 1.35; max-width: 44ch; }
+@media (max-width: 700px) { .band { grid-template-columns: minmax(0, 1fr); } }
+.body { display: grid; gap: 28px; padding: clamp(24px, 4vw, 40px) clamp(14px, 3.6vw, 40px); background: var(--coal); border: solid var(--edge, var(--white)); border-width: 0 6px 6px; }
+.t-orange-edge { --edge: var(--orange); } .t-pink-edge { --edge: var(--pink); } .t-green-edge { --edge: var(--green); }
+h3.sub { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(19px, 2.2vw, 24px); line-height: .95; color: var(--white); }
+.group { display: grid; gap: 14px; }
+
+/* Vertrekpunt */
+.keys { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); }
+.keys li { background: var(--white); color: #000; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.keys strong { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 21px; line-height: .95; }
+.keys span { font-size: 15.5px; line-height: 1.4; }
+
+/* Vakken */
+.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--gap); }
+.course { background: var(--white); color: #000; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.course .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #4a4a4a; }
+.course h4 { margin: 0; font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 19px; line-height: .95; hyphens: manual; overflow-wrap: break-word; margin-top: 26px; }
+.course p { font-size: 15px; line-height: 1.45; }
+.course ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.45; }
+.course li + li { margin-top: 4px; }
+.course.new { background: var(--green); }
+.course.new .top { color: #000; }
+
+/* AI-labels */
+.lab { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 7px 2px; white-space: nowrap; line-height: 1.3; }
+.lab.geen { background: var(--grey); color: #000; }
+.lab.over { box-shadow: inset 0 0 0 1px #000; color: #000; }
+.lab.hulp { background: #4a4a4a; color: #fff; }
+.lab.regie { background: #000; color: #fff; }
+.course.new .lab.over { box-shadow: inset 0 0 0 1px #000; }
+.labels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.labels > div { background: var(--white); color: #000; padding: 16px 18px; display: grid; gap: 8px; align-content: start; font-size: 15px; line-height: 1.4; }
+@media (max-width: 860px) { .labels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .labels { grid-template-columns: minmax(0, 1fr); } }
+
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); }
+.card { background: var(--white); color: #000; padding: 18px 20px 20px; display: grid; gap: 8px; align-content: start; }
+.card h4 { margin: 0; font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 21px; line-height: .95; }
+.card p { font-size: 15.5px; line-height: 1.45; }
+.card.wide { grid-column: 1 / -1; }
+.roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; margin-top: 10px; padding-top: 14px; border-top: 1px solid #cfcfcf; }
+.roles b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.roles p { margin-top: 4px; font-size: 15px; }
+@media (max-width: 860px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .roles { grid-template-columns: minmax(0, 1fr); } }
+
+.note { font-size: 15px; color: var(--muted); max-width: 72ch; }
+
+/* Overzicht: tijdslijn per schijf en semester */
+.tl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
+.tl-s { grid-row: 1; grid-column: span 2; padding: 34px 16px 14px; min-height: 0; }
+.tl-s:nth-of-type(1) { grid-column: 1 / 3; } .tl-s:nth-of-type(2) { grid-column: 3 / 5; } .tl-s:nth-of-type(3) { grid-column: 5 / 7; }
+.tl-s h3 { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(18px, 2vw, 24px); line-height: .95; }
+.tl-sem { grid-row: 2; background: var(--white); color: #000; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0; }
+.tl-sem:hover { background: var(--grey); }
+.tl-sem .n { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; }
+.tl-lab { align-self: flex-start; }
+.tl-sem ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.3; }
+.tl-sem li { padding-left: 12px; position: relative; }
+.tl-sem li::before { content: ""; position: absolute; left: 0; top: .45em; width: 6px; height: 6px; background: #000; }
+.tl-thread { grid-row: 3; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 16px; }
+.tl-thread b { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 15px; }
+.tl-thread span { font-size: 15px; font-weight: 500; }
+/* Schijven als pijlen: 1 en 2 wijzen naar de volgende, 3 sluit af */
+.tl-s { --tip: 24px; }
+.tl-s:nth-of-type(1) { clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); padding-right: calc(var(--tip) + 12px); }
+.tl-s:nth-of-type(2) { clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%); padding-inline: calc(var(--tip) + 12px); }
+.tl-s:nth-of-type(3) { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--tip) 50%); padding-left: calc(var(--tip) + 12px); }
+.tl-s:nth-of-type(2) .corner, .tl-s:nth-of-type(3) .corner { left: calc(var(--tip) + 12px); }
+/* punt en inkeping in elkaar schuiven, zodat de zwarte voeg even dik is als tussen de andere blokken */
+.tl-s:nth-of-type(2), .tl-s:nth-of-type(3) { margin-left: calc(-1 * var(--tip) + 0.5px); }
+.tl-s:nth-of-type(1) .corner, .tl-s:nth-of-type(2) .corner { right: calc(var(--tip) + 12px); }
+@media (max-width: 760px) {
+  .tl-s:nth-of-type(n) { clip-path: none; padding-inline: 16px; margin-left: 0; }
+  .tl-s:nth-of-type(n) .corner { left: 12px; right: 12px; }
+  .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl-s, .tl-sem, .tl-thread { grid-row: auto; }
+  .tl-s:nth-of-type(n) { grid-column: 1 / -1; }
+  .tl-thread { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) { .tl { grid-template-columns: minmax(0, 1fr); } }
+
+footer.end { margin-top: 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+footer.end .tile { min-height: 110px; display: flex; align-items: flex-end; }
+footer.end a.tile { text-decoration: none; }
+footer.end a.tile:hover { --bg: var(--orange); }
+footer.end a.tile.t-orange:hover { --bg: var(--white); }
+@media (max-width: 620px) { footer.end { grid-template-columns: 1fr; } }
+
+/* AI-verklaring */
+.t-blue-edge { --edge: var(--blue); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.steps li { counter-increment: st; background: var(--white); color: #000; padding: 16px 20px 20px; display: grid; gap: 6px; align-content: start; }
+.steps li::before { content: counter(st); font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 40px; line-height: .85; }
+.steps b { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 19px; line-height: .95; }
+.steps p { font-size: 15px; line-height: 1.45; }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.grow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.grow .course h4 { margin-top: 18px; }
+.grow .top { flex-wrap: wrap; }
+@media (max-width: 860px) { .grow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .grow { grid-template-columns: minmax(0, 1fr); } }
+.tpl { background: var(--white); color: #000; }
+.tpl-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; background: var(--grey); }
+.tpl-top button { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: #000; color: #fff; border: 0; padding: 9px 14px; cursor: pointer; }
+.tpl-top button:hover { background: var(--orange); color: #000; }
+.tpl pre { margin: 0; padding: 20px; font-family: var(--font-body); font-size: 15.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: break-word; }
+.ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.ex > div { background: var(--white); color: #000; padding: 16px 20px 18px; display: grid; gap: 6px; align-content: start; }
+.ex b { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+.ex p { font-size: 15.5px; line-height: 1.45; }
+@media (max-width: 620px) { .ex { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="wrap">
+  <nav class="topnav" aria-label="Snel naar een deel">
+    <ol>
+      <li><a class="back" href="leerlijn.html">← Leerlijn</a></li>
+      <li><a href="#wat">Wat</a></li>
+      <li><a href="#waarom">Waarom</a></li>
+      <li><a href="#inhoud">Inhoud</a></li>
+      <li><a href="#opbouw">Opbouw</a></li>
+      <li><a href="#sjabloon">Sjabloon</a></li>
+      <li><a href="#voorbeeld">Voorbeeld</a></li>
+      <li><a href="#docent">Voor docenten</a></li>
+    </ol>
+  </nav>
+  <div class="slug meta">
+    <span>GDM · Arteveldehogeschool</span>
+    <span>Voorstel om te bespreken</span>
+    <span>Concept 30.11.2026</span>
+  </div>
+
+  <header class="hero">
+    <div class="tile t-orange title">
+      <div class="corner meta"><span>Voorstel</span><span>Bij elke opdracht</span></div>
+      <h1 class="heavy">De AI-verkla&shy;ring</h1>
+    </div>
+    <div class="tile t-white lead">
+      <div class="corner meta"><span>Vraag</span><span>Crossmedia Design</span></div>
+      <p>Hoe toont een student wat AI deed en wat hij zelf deed?</p>
+    </div>
+    <div class="tile t-blue caveat">
+      <div class="corner meta"><span>Afspraak</span><span>Eén vorm</span></div>
+      <p>Een bronnenlijst, maar voor AI</p>
+    </div>
+  </header>
+
+  <section id="wat">
+    <div class="tile t-white band">
+      <div class="corner meta"><span>Wat</span><span>Definitie</span></div>
+      <h2 class="heavy">Wat is het?</h2>
+      <p class="gist">Een korte verklaring die de student bij elke opdracht indient, als onderdeel van het procesdossier.</p>
+    </div>
+    <div class="body">
+      <div class="duo">
+        <div class="card"><h4>Kort</h4><p>Een half A4 is genoeg. De verklaring is geen verslag, maar een overzicht dat de docent in een minuut leest.</p></div>
+        <div class="card"><h4>Altijd</h4><p>Ook bij een opdracht zonder AI: dan staat er "Geen AI gebruikt". Zo is er nooit twijfel.</p></div>
+        <div class="card"><h4>Overal dezelfde vorm</h4><p>Vandaag vraagt elke collega het op zijn eigen manier. Eén sjabloon voor de hele opleiding maakt het herkenbaar voor student en docent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waarom">
+    <div class="tile t-green band">
+      <div class="corner meta"><span>Waarom</span><span>Uit de enquête</span></div>
+      <h2 class="heavy">Waarom vragen we het?</h2>
+      <p class="gist">Collega's zien dat AI de competenties van studenten onzichtbaar maakt. De verklaring maakt ze weer zichtbaar.</p>
+    </div>
+    <div class="body t-green-edge">
+      <ul class="keys">
+        <li><strong>Beoordeelbaar</strong><span>De docent ziet wat de student zelf deed. Daar gaat het cijfer over.</span></li>
+        <li><strong>Bewust gebruik</strong><span>Wie moet opschrijven wat AI deed, denkt na voor hij het inzet. Geen gebruik zonder het te merken.</span></li>
+        <li><strong>Eerlijk</strong><span>AI gebruiken binnen de afspraken is geen fout. Verzwijgen wel. De verklaring maakt dat onderscheid duidelijk.</span></li>
+        <li><strong>Professioneel</strong><span>Bureaus en opdrachtgevers vragen steeds vaker hoe een ontwerp tot stand kwam en welke rechten erop zitten.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="inhoud">
+    <div class="tile t-pink band">
+      <div class="corner meta"><span>Inhoud</span><span>Zes vragen</span></div>
+      <h2 class="heavy">Wat staat erin?</h2>
+      <p class="gist">Zes korte vragen. De student beantwoordt ze in een paar zinnen of een tabel.</p>
+    </div>
+    <div class="body t-pink-edge">
+      <ol class="steps">
+        <li><b>Welke tools?</b><p>Bijvoorbeeld ChatGPT, Midjourney, Firefly of generatief vullen in Photoshop.</p></li>
+        <li><b>Waarvoor?</b><p>In welke stap: onderzoek, ideeën, moodboard, tekst, beeld, code of automatisering.</p></li>
+        <li><b>Wat deed je ermee?</b><p>Wat je behield, aanpaste of verwierp, en waarom.</p></li>
+        <li><b>Wat is van jou?</b><p>Welke delen volledig eigen werk zijn: het concept, de typografie, de illustraties.</p></li>
+        <li><b>Belangrijkste prompts</b><p>Enkel de prompts die ertoe deden, niet de hele chatgeschiedenis.</p></li>
+        <li><b>Rechten</b><p>Mag het beeld gebruikt worden zoals in de opdracht? Welke licentie heeft de tool?</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="opbouw">
+    <div class="tile t-orange band">
+      <div class="corner meta"><span>Opbouw</span><span>Schijf 1 tot 3</span></div>
+      <h2 class="heavy">Groeit mee met de leerlijn</h2>
+      <p class="gist">Het label op de briefing bepaalt hoeveel uitleg de verklaring vraagt.</p>
+    </div>
+    <div class="body t-orange-edge">
+      <div class="grow">
+        <div class="course"><div class="top meta"><span>Schijf 1</span><span class="lab geen">Zonder AI</span></div><h4>Één zin</h4><p>"Geen AI gebruikt." De student leert de gewoonte aan, ook als er niets te melden is.</p></div>
+        <div class="course"><div class="top meta"><span>Schijf 1 en 2</span><span class="lab hulp">AI op afspraak</span></div><h4>Kort</h4><p>Welke tool, in welke toegelaten stap, en wat ermee gebeurde. Vragen 1 tot 4.</p></div>
+        <div class="course"><div class="top meta"><span>Schijf 3</span><span class="lab regie">AI naar eigen keuze</span></div><h4>Met verant&shy;woording</h4><p>Alle zes vragen, plus waarom deze tool en niet een andere, en waar AI bewust niet gebruikt werd.</p></div>
+        <div class="course"><div class="top meta"><span>Semester 6</span><span class="lab regie">AI naar eigen keuze</span></div><h4>Afstudeer&shy;project</h4><p>De volledige verklaring, gekoppeld aan het eigen standpunt uit Media ethics, en verdedigd bij de jury.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sjabloon">
+    <div class="tile t-white band">
+      <div class="corner meta"><span>Sjabloon</span><span>Om te kopiëren</span></div>
+      <h2 class="heavy">Het sjabloon</h2>
+      <p class="gist">Een docent kan dit onder een briefing plakken. De student vult het in en voegt het toe aan het procesdossier.</p>
+    </div>
+    <div class="body">
+      <div class="tpl">
+        <div class="tpl-top"><span class="meta">AI-verklaring</span><button type="button" id="copy">Kopieer sjabloon</button></div>
+<pre id="tpl-text">AI-VERKLARING
+
+Naam:
+Opdracht en vak:
+Label op de briefing:  Zonder AI / Over AI / AI op afspraak / AI naar eigen keuze
+
+[ ] Ik heb geen AI gebruikt.
+
+1. Welke tools heb ik gebruikt?
+
+2. Waarvoor, in welke stap?
+
+3. Wat heb ik behouden, aangepast of verworpen, en waarom?
+
+4. Wat is volledig mijn eigen werk?
+
+5. Mijn belangrijkste prompts (maximaal drie):
+
+6. Mag het resultaat gebruikt worden zoals in de opdracht? Welke licentie heeft de tool?
+
+Ik verklaar dat dit overzicht volledig en eerlijk is.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="voorbeeld">
+    <div class="tile t-blue band">
+      <div class="corner meta"><span>Voorbeeld</span><span>Graphic design 3</span></div>
+      <h2 class="heavy">Zo ziet het eruit</h2>
+      <p class="gist">Een ingevuld voorbeeld bij een affiche voor een festival, met het label AI op afspraak.</p>
+    </div>
+    <div class="body t-blue-edge">
+      <div class="ex">
+        <div><b>1 · Tools</b><p>ChatGPT en Midjourney.</p></div>
+        <div><b>2 · Waarvoor</b><p>ChatGPT om de doelgroep van het festival af te bakenen. Midjourney voor een eerste moodboard van sfeerbeelden.</p></div>
+        <div><b>3 · Wat ik ermee deed</b><p>De doelgroepanalyse heb ik nagekeken met twee interviews en bijgestuurd. Van de sfeerbeelden hield ik enkel de kleurtoon over. De beelden zelf waren te generiek en verwierp ik.</p></div>
+        <div><b>4 · Eigen werk</b><p>Het concept, alle illustraties, de typografie en de lay-out.</p></div>
+        <div><b>5 · Prompts</b><p>"Beschrijf drie types bezoekers van een klein jazzfestival in een stad." "Moodboard, nachtelijke stad, jazz, warm licht, zeefdruk."</p></div>
+        <div><b>6 · Rechten</b><p>Geen AI-beeld in het eindresultaat, dus geen licentievraag.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="docent">
+    <div class="tile t-green band">
+      <div class="corner meta"><span>Voor docenten</span><span>Afspraken</span></div>
+      <h2 class="heavy">Hoe beoordelen?</h2>
+      <p class="gist">De verklaring is geen extra opdracht om te verbeteren, maar een leeswijzer bij het werk.</p>
+    </div>
+    <div class="body t-green-edge">
+      <div class="duo">
+        <div class="card"><h4>Ontbreekt ze?</h4><p>Dan is de competentie niet aangetoond, net zoals bij een ontbrekend onderdeel van het procesdossier.</p></div>
+        <div class="card"><h4>Klopt ze niet?</h4><p>AI gebruiken waar de briefing het niet toelaat, of het verzwijgen, wordt behandeld zoals andere vormen van onrechtmatig gebruik van bronnen.</p></div>
+        <div class="card"><h4>Klopt ze wel?</h4><p>Eerlijk AI-gebruik binnen de afspraken kost geen punten. Het cijfer gaat over de eigen bijdrage en de kwaliteit van de keuzes.</p></div>
+        <div class="card"><h4>Mondeling</h4><p>Bij twijfel vraagt de docent de student om een keuze uit de verklaring kort toe te lichten.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <a class="tile t-white" href="leerlijn.html"><div class="corner meta"><span>Terug</span><span>→</span></div><p style="font-weight:600">Naar de AI-leerlijn</p></a>
+    <a class="tile t-orange" href="./"><div class="corner meta"><span>Enquête</span><span>→</span></div><p style="font-weight:600">Naar de resultaten van de enquête</p></a>
+    <div class="tile t-blue"><div class="corner meta"><span>Stand</span><span></span></div><p style="font-weight:600">Concept, nog niet besproken</p></div>
+  </footer>
+</div>
+
+<script>
+document.getElementById('copy').addEventListener('click', async e => {
+  const b = e.currentTarget, t = document.getElementById('tpl-text');
+  try { await navigator.clipboard.writeText(t.textContent); b.textContent = 'Gekopieerd'; }
+  catch { const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Geselecteerd, kopieer met Cmd+C'; }
+  setTimeout(() => { b.textContent = 'Kopieer sjabloon'; }, 2500);
+});
+</script>
+</html>
