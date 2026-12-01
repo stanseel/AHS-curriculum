@@ -62,6 +62,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topnav li { flex: 1 0 auto; }
 .topnav a { display: block; text-align: center; white-space: nowrap; color: var(--white); text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; line-height: 1.2; padding: 8px 10px 7px; background: var(--coal); }
 .topnav a:hover { color: var(--orange); }
+.topnav a[aria-current="page"] { background: var(--white); color: #000; }
+@media (max-width: 520px) { .topnav ol { flex-wrap: wrap; } .topnav li { flex: 1 0 40%; } }
 .topnav a.back { background: var(--white); color: #000; }
 .topnav a.back:hover { background: var(--orange); color: #000; }
 section { scroll-margin-top: 54px; }
@@ -202,18 +204,7 @@ footer.end a.tile.t-orange:hover { --bg: var(--white); }
 </style>
 
 <div class="wrap">
-  <nav class="topnav" aria-label="Snel naar een deel">
-    <ol>
-      <li><a class="back" href="leerlijn.html">← Leerlijn</a></li>
-      <li><a href="#wat">Wat</a></li>
-      <li><a href="#waarom">Waarom</a></li>
-      <li><a href="#inhoud">Inhoud</a></li>
-      <li><a href="#opbouw">Opbouw</a></li>
-      <li><a href="#sjabloon">Sjabloon</a></li>
-      <li><a href="#voorbeeld">Voorbeeld</a></li>
-      <li><a href="#docent">Voor docenten</a></li>
-    </ol>
-  </nav>
+  <nav class="topnav" aria-label="Pagina's"><ol><li><a href="./">Enquêteresultaten</a></li><li><a href="leerlijn.html">Leerlijn</a></li><li><a href="ai-verklaring.html" aria-current="page">AI-verklaring</a></li><li><a href="presentatie/">Presentatie</a></li></ol></nav>
   <div class="slug meta">
     <span>GDM · Arteveldehogeschool</span>
     <span>Voorstel om te bespreken</span>
